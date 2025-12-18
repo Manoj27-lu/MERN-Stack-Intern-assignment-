@@ -1,7 +1,13 @@
 {
     "short_name": "Events",
     "name": "Event Platform",
-    "icons": [],
+    "icons": [
+        {
+            "src": "/logo.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml"
+        }
+    ],
     "start_url": "/",
     "display": "standalone",
     "background_color": "#ffffff",

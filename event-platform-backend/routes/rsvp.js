@@ -3,13 +3,16 @@ const router = express.Router();
 const rsvpController = require('../controllers/rsvpController');
 const auth = require('../middleware/auth');
 
-// Create RSVP
-router.post('/', auth, rsvpController.createRSVP);
+// RSVP for an event
+router.post('/:id', auth, rsvpController.rsvpEvent);
 
-// Get RSVPs for an event
-router.get('/event/:eventId', auth, rsvpController.getRSVPsForEvent);
-
-// Cancel RSVP
+// Cancel RSVP (for current user)
 router.delete('/:id', auth, rsvpController.cancelRSVP);
+
+// Get RSVPs for current user
+router.get('/user', auth, rsvpController.getUserRSVPs);
+
+// Check RSVP status for an event for current user
+router.get('/check/:id', auth, rsvpController.checkRSVP);
 
 module.exports = router;
